@@ -5,12 +5,18 @@
   var menuOpen=false;
 
   // Hlavička: průhledná nad fotkou, bílá po posunu
+  var heroH=null; // výška hero se změří až při prvním posunu, ne při načtení
+  window.addEventListener('resize',function(){heroH=null},{passive:true});
   function onScroll(){
-    var y=window.scrollY,limit=heroAny?heroAny.offsetHeight-80:0;
+    var y=window.scrollY;
+    if(heroAny&&heroH===null&&y>0)heroH=heroAny.offsetHeight;
+    var limit=heroAny?(heroH||0)-80:0;
     top.classList.toggle('solid',menuOpen||!heroAny||y>20);
     if(mbar)mbar.classList.toggle('show',y>(heroAny?limit*0.6:200));
   }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true});
+  if(!heroAny)top.classList.add('solid');
+  if(window.scrollY>0)requestAnimationFrame(onScroll);
 
   // Mobilní menu
   if(burger&&nav){
@@ -183,7 +189,7 @@
   }
 
   // Formulář: rostoucí popis, další pole na mobilu, Odeslat ve spodní liště
-  document.querySelectorAll('.form textarea').forEach(function(t){function fit(){t.style.height='auto';t.style.height=t.scrollHeight+3+'px'}t.addEventListener('input',fit);fit()});
+  document.querySelectorAll('.form textarea').forEach(function(t){function fit(){t.style.height='auto';t.style.height=t.scrollHeight+3+'px'}t.addEventListener('input',fit)});
   document.querySelectorAll('.more-btn').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('.form');f.classList.add('show-more');b.setAttribute('aria-expanded','true');var m=f.querySelector('#f-mail');if(m)m.focus()})});
   var inq=document.getElementById('poptavka'),mform=inq&&inq.querySelector('.form');
   if(mbar&&mform){
