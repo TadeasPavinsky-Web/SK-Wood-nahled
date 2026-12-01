@@ -40,11 +40,11 @@
       Promise.all(imgs.map(function(im){return im.decode?im.decode().catch(function(){}):Promise.resolve()})).then(go);setTimeout(go,1500)})();
     var cards=[].slice.call(mosaic.querySelectorAll('.mc')),order=[2,0,1,3,4]; // dřevostavba nahoře
     var chips=[].slice.call(document.querySelectorAll('.deck-chips button'));
-    var timer=null,userTouched=false;
+    var timer=null,userTouched=false,pageInteracted=false;
     function render(){
       order.forEach(function(ci,pos){cards[ci].setAttribute('data-pos',pos);cards[ci].setAttribute('aria-hidden',pos===0?'false':'true');cards[ci].querySelector('a').tabIndex=pos===0?0:-1});
       chips.forEach(function(c){c.setAttribute('aria-pressed',+c.dataset.i===order[0])});
-      var act=chips.filter(function(c){return +c.dataset.i===order[0]})[0];if(act&&mobile.matches){var row=act.parentNode;row.scrollTo({left:act.offsetLeft-row.offsetLeft-18,behavior:reduce.matches?'auto':'smooth'})}
+      var act=chips.filter(function(c){return +c.dataset.i===order[0]})[0];if(act&&mobile.matches&&pageInteracted){var row=act.parentNode;row.scrollTo({left:act.offsetLeft-row.offsetLeft-18,behavior:reduce.matches?'auto':'smooth'})}
     }
     function next(dir){
       var top=cards[order[0]];
@@ -57,12 +57,12 @@
     function enable(){
       if(mobile.matches){render();
         // automatické přepínání až po prvním posunu nebo dotyku (nemění nic během načítání stránky)
-        var startAuto=function(){auto()};
+        var startAuto=function(){pageInteracted=true;auto()};
         window.addEventListener('touchstart',startAuto,{passive:true,once:true});
       }
       else{stop();cards.forEach(function(c){c.removeAttribute('data-pos');c.removeAttribute('aria-hidden');c.querySelector('a').removeAttribute('tabindex')})}
     }
-    chips.forEach(function(c){c.addEventListener('click',function(){userTouched=true;stop();goTo(+c.dataset.i)})});
+    chips.forEach(function(c){c.addEventListener('click',function(){userTouched=true;pageInteracted=true;stop();goTo(+c.dataset.i)})});
     // tažení prstem
     var sx=0,sy=0,dx=0,drag=false,moved=false,active=null;
     mosaic.addEventListener('pointerdown',function(e){
