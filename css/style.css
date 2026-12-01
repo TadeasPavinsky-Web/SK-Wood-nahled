@@ -1,8 +1,8 @@
 /* SK Wood – návrh v2 */
-@font-face{font-family:"Bitter";src:url(../fonts/bitter-var.woff) format("woff");font-weight:400 800;font-display:swap}
-@font-face{font-family:"Fira Sans";src:url(../fonts/fira-400.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Fira Sans";src:url(../fonts/fira-500.woff) format("woff");font-weight:500;font-display:swap}
-@font-face{font-family:"Fira Sans";src:url(../fonts/fira-600.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Bitter";src:url(../fonts/bitter-var.woff2) format("woff2"),url(../fonts/bitter-var.woff) format("woff");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../fonts/fira-400.woff2) format("woff2"),url(../fonts/fira-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../fonts/fira-500.woff2) format("woff2"),url(../fonts/fira-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(../fonts/fira-600.woff2) format("woff2"),url(../fonts/fira-600.woff) format("woff");font-weight:600;font-display:swap}
 
 :root{
   --yellow:#EFD02C;
@@ -778,3 +778,6 @@ section.legal{padding-top:3rem}
   .mosaic:not(.is-ready) .mc a,.mosaic .mc a{opacity:1;animation:none}
   .hm-text > *{animation:none}
 }
+
+/* v16: samostatné tmavé logo */
+.logo .logo-dark.solo{position:static;opacity:1}

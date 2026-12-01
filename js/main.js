@@ -42,7 +42,7 @@
     var chips=[].slice.call(document.querySelectorAll('.deck-chips button'));
     var timer=null,userTouched=false,pageInteracted=false;
     function render(){
-      order.forEach(function(ci,pos){cards[ci].setAttribute('data-pos',pos);cards[ci].setAttribute('aria-hidden',pos===0?'false':'true');cards[ci].querySelector('a').tabIndex=pos===0?0:-1});
+      order.forEach(function(ci,pos){cards[ci].setAttribute('data-pos',pos);var im=cards[ci].querySelector('img');if(pos===0&&im.dataset.sizesTop&&im.sizes!==im.dataset.sizesTop)im.sizes=im.dataset.sizesTop;cards[ci].setAttribute('aria-hidden',pos===0?'false':'true');cards[ci].querySelector('a').tabIndex=pos===0?0:-1});
       chips.forEach(function(c){c.setAttribute('aria-pressed',+c.dataset.i===order[0])});
       var act=chips.filter(function(c){return +c.dataset.i===order[0]})[0];if(act&&mobile.matches&&pageInteracted){var row=act.parentNode;row.scrollTo({left:act.offsetLeft-row.offsetLeft-18,behavior:reduce.matches?'auto':'smooth'})}
     }
